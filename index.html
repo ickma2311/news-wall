@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News Wall · AI and chip news around you</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <strong>News Wall</strong>
+      <span id="dayline" class="muted">Loading the day's news…</span>
+    </div>
+    <div class="filters" role="tablist" aria-label="Filter cards">
+      <button class="chip on" data-filter="all" role="tab">All</button>
+      <button class="chip" data-filter="ai" role="tab">AI</button>
+      <button class="chip" data-filter="chip" role="tab">Chips</button>
+    </div>
+    <div class="actions">
+      <button id="play" class="btn" disabled>▶ Play today's episode</button>
+      <button id="preview3d" class="btn">3D view</button>
+      <button id="xr" class="btn primary" hidden>Enter immersive</button>
+    </div>
+  </header>
+
+  <main id="stage" aria-label="Card wall. Drag or use the arrow keys to turn.">
+    <div id="ring"></div>
+    <p class="hint muted">Drag, swipe or use ← → to turn the wall. Tap a card to open it.</p>
+  </main>
+
+  <aside id="detail" hidden aria-live="polite">
+    <button id="close" class="x" aria-label="Close">×</button>
+    <p class="meta"><span id="d-topic"></span> · <span id="d-date"></span></p>
+    <h2 id="d-headline"></h2>
+    <p id="d-summary"></p>
+    <div id="d-sources"></div>
+    <p><a id="d-episode" target="_blank" rel="noopener">Hear it on DailyChat</a></p>
+    <section class="ask">
+      <h3>Ask AI about this card</h3>
+      <div class="presets"></div>
+      <form id="ask-form">
+        <input id="ask-input" maxlength="300" placeholder="Type a follow-up question" autocomplete="off">
+        <button class="btn primary">Ask</button>
+      </form>
+      <div id="answer" class="answer" hidden></div>
+    </section>
+  </aside>
+
+  <div id="hud3d">
+    <div class="hud-title"><strong>News Wall</strong><span class="muted"> · all of today's AI and chip news around you</span></div>
+    <div class="hud-actions"><button id="to2d" class="btn">2D list</button></div>
+    <p class="hud-hint">Drag to look around · click a card to dive in · Esc to go back</p>
+  </div>
+  <audio id="audio" preload="none"></audio>
+  <footer class="foot muted">
+    Headlines and links from the public <a href="https://dailychat.net/" target="_blank" rel="noopener">DailyChat</a> feed.
+    Summaries are short and in our own words. Read the full story at the source.
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

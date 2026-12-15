@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".platform.NewsWallApplication"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SpatialApp">
+
+        <activity
+            android:name=".platform.LaunchActivity"
+            android:exported="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|density|uiMode|keyboardHidden|navigation|keyboard"
+            android:theme="@style/Theme.SpatialApp">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- The app opens in a Stage (a 3D space), not in a flat window.
+                 Style 1 = Mixed: the news panels float in the user's real room. -->
+            <meta-data android:name="pico.spatial.stage.id" android:value="news_wall" />
+            <meta-data android:name="pico.spatial.stage.style" android:value="1" />
+        </activity>
+    </application>
+</manifest>
