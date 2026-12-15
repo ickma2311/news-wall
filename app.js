@@ -70,7 +70,9 @@ function spin(delta) {
   state.rot += delta;
   const maxDeg = (Math.ceil(state.cards.length / 6) * CARD_STEP_PX / RADIUS_PX) * 180 / Math.PI;
   state.rot = Math.max(-maxDeg, Math.min(maxDeg, state.rot));
-  $('#ring').style.transform = `translateZ(${RADIUS_PX - 200}px) rotateY(${state.rot}deg)`;
+  // Small windows (phone, short laptop screen): shrink the whole ring so 3 rows fit under the top bar.
+  const fit = Math.min(1, (window.innerHeight - 150) / 640);
+  $('#ring').style.transform = `scale(${fit}) translateZ(${RADIUS_PX - 200}px) rotateY(${state.rot}deg)`;
 }
 
 function applyFilter() {
@@ -95,6 +97,7 @@ function bindStage() {
   // A drag must not open a card.
   stage.addEventListener('click', (e) => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
   stage.addEventListener('wheel', (e) => { spin(-(e.deltaX || e.deltaY) * 0.05); e.preventDefault(); }, { passive: false });
+  window.addEventListener('resize', () => spin(0));
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT') return;
     if (e.key === 'ArrowLeft') spin(8);
@@ -207,7 +210,15 @@ function bindAudio(ep) {
 }
 
 // ---------- immersive ----------
+async function enter3D(session, mode) {
+  const { startXR } = await import('./xr.js');
+  state.xr = await startXR({ session, mode, cards: visibleCards(), ask, toggleEpisode, audio: $('#audio') });
+  return state.xr;
+}
+
 async function bindXR() {
+  // Desktop and flat browsers: the same 3D scene in the window, with the mouse as the pointer.
+  $('#preview3d').addEventListener('click', () => enter3D(null, 'preview').catch((e) => alert(`3D preview did not start: ${e.message}`)));
   if (!navigator.xr) return;
   const modes = [];
   for (const m of ['immersive-ar', 'immersive-vr']) {
@@ -222,8 +233,7 @@ async function bindXR() {
     try {
       // Ask for the session first, inside the tap, so the browser keeps the user gesture.
       const session = await navigator.xr.requestSession(modes[0], { optionalFeatures: ['local-floor', 'hand-tracking'] });
-      const { startXR } = await import('./xr.js');
-      await startXR({ session, mode: modes[0], cards: visibleCards(), ask, toggleEpisode, audio: $('#audio') });
+      await enter3D(session, modes[0]);
     } catch (e) {
       alert(`Immersive mode did not start: ${e.message}`);
     } finally { btn.disabled = false; }
@@ -255,7 +265,7 @@ async function main() {
   bindXR();
   const hash = decodeURIComponent(location.hash.slice(1));
   if (hash) openCard(hash);
-  window.newsWall = { state, openCard, closeCard, spin }; // for tests and the console
+  window.newsWall = { state, openCard, closeCard, spin, enter3D }; // for tests and the console
 }
 
 if (typeof document !== 'undefined' && document.querySelector('#ring')) main();

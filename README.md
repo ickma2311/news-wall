@@ -15,6 +15,7 @@ Two modes, one page:
 | Mode | Where | How you use it |
 |---|---|---|
 | Flat | Any browser, also a PICO browser window | Drag, swipe or ← → to turn the wall. Click a card. |
+| 3D preview | Any desktop browser with WebGL | "3D preview": the immersive scene in the window. Drag to look, click a card, Esc to leave. |
 | Immersive | PICO OS 6 browser (WebXR), any WebXR headset | "Enter passthrough wall" (or "Enter VR wall"). Point with a controller ray or a hand pinch. |
 
 ## Content rule
@@ -34,7 +35,8 @@ pip install anthropic
 ant auth login   # or set ANTHROPIC_API_KEY in your shell
 ```
 The key stays in the server process. The page never sees it. Without a sign-in, the page works and the AI box
-says that the AI service is off. Model: `claude-opus-5-5` (change with `--model`), low effort, at most about 80 words.
+says that the AI service is off. For a demo with no sign-in, `--offline` answers with the card's own text and the
+label "[Offline mode, no AI]". Model: `claude-opus-5-5` (change with `--model`), low effort, at most about 80 words.
 
 ### On the PICO headset
 WebXR needs a secure page: HTTPS or `localhost`. With the headset on USB:
@@ -72,7 +74,7 @@ python3 -m unittest discover tests     # feed and page parser, offline fixtures
 | `tests/` | Parser tests and fixtures |
 
 ## Not done yet
-- Not tested on a PICO headset. The immersive scene was checked only as a rendered still in desktop Chromium.
+- Not tested on a PICO headset. The immersive scene was checked only in the desktop 3D preview (same scene, mouse as pointer).
 - The page parser in `build_cards.py` is tested on a fixture that copies the episode page layout. It is not yet
   tested on the live HTML.
 - No voice input for your own question in immersive mode. The 3 preset questions work there.

@@ -1,5 +1,7 @@
 // Immersive mode for PICO OS 6 (and any WebXR headset): cards on a ring around the user.
 // Point with a controller ray or a hand pinch. Select a card to open its panel.
+// With no XR session (desktop "3D preview"), the same scene runs in the window:
+// drag to look around, click to select, Esc to leave.
 import * as THREE from 'three';
 import { layout, domainOf, tagOf, PRESETS } from './app.js';
 
@@ -94,18 +96,22 @@ export function drawPanel(g, card, ui) {
   }
 }
 
-export async function startXR({ session, mode, cards, ask, toggleEpisode, audio }) {
+export async function startXR({ session = null, mode = 'preview', cards, ask, toggleEpisode, audio }) {
+  const preview = !session;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: mode === 'immersive-ar' });
   renderer.setPixelRatio(window.devicePixelRatio);
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.xr.enabled = true;
-  renderer.xr.setReferenceSpaceType('local-floor');
-  renderer.domElement.style.cssText = 'position:fixed;inset:0;z-index:10';
+  renderer.xr.enabled = !preview;
+  if (!preview) renderer.xr.setReferenceSpaceType('local-floor');
+  renderer.domElement.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:10';
   document.body.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   if (mode !== 'immersive-ar') scene.background = new THREE.Color('#0b0f17');
-  const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 50);
+  const camera = new THREE.PerspectiveCamera(preview ? 50 : 70, window.innerWidth / window.innerHeight, 0.05, 50);
+  const look = { yaw: 0, pitch: -0.05 };
+  const aimCamera = () => { camera.rotation.set(look.pitch, look.yaw, 0, 'YXZ'); };
+  if (preview) { camera.position.set(0, 1.6, 0); aimCamera(); }
   scene.add(new THREE.AmbientLight(0xffffff, 1));
 
   const meshes = buildWall(scene, cards);
@@ -125,7 +131,7 @@ export async function startXR({ session, mode, cards, ask, toggleEpisode, audio 
     ui.card = card; ui.answer = ''; ui.answerErr = false;
     const dir = new THREE.Vector3(); camera.getWorldDirection(dir); dir.y = 0; dir.normalize();
     const head = new THREE.Vector3(); camera.getWorldPosition(head);
-    panel.position.copy(head).addScaledVector(dir, 1.3); panel.position.y = Math.max(1.1, head.y - 0.1);
+    panel.position.copy(head).addScaledVector(dir, 1.3); panel.position.y = Math.max(1.1, head.y + (preview ? 0.02 : -0.05));
     panel.lookAt(head.x, panel.position.y, head.z);
     panel.visible = true; redraw();
   }
@@ -136,7 +142,7 @@ export async function startXR({ session, mode, cards, ask, toggleEpisode, audio 
     if (id === 'play') { toggleEpisode(); return; }
     if (id === 'source') {
       const url = card.sources[0] || card.episode;
-      await renderer.xr.getSession()?.end();
+      if (!preview) await renderer.xr.getSession()?.end();
       window.open(url, '_blank', 'noopener');
       return;
     }
@@ -160,10 +166,19 @@ export async function startXR({ session, mode, cards, ask, toggleEpisode, audio 
     return ctl;
   });
 
+  // Desktop preview: the mouse is the pointer.
+  const mouse = { preview: true, ndc: new THREE.Vector2(0, 0), active: false };
+  if (preview) controllers.push(mouse);
+
   function hit(ctl) {
-    tmp.identity().extractRotation(ctl.matrixWorld);
-    ray.ray.origin.setFromMatrixPosition(ctl.matrixWorld);
-    ray.ray.direction.set(0, 0, -1).applyMatrix4(tmp);
+    if (ctl.preview) {
+      if (!ctl.active) return null;
+      ray.setFromCamera(ctl.ndc, camera);
+    } else {
+      tmp.identity().extractRotation(ctl.matrixWorld);
+      ray.ray.origin.setFromMatrixPosition(ctl.matrixWorld);
+      ray.ray.direction.set(0, 0, -1).applyMatrix4(tmp);
+    }
     const targets = panel.visible ? [panel, ...meshes] : meshes;
     return ray.intersectObjects(targets, false)[0];
   }
@@ -200,12 +215,45 @@ export async function startXR({ session, mode, cards, ask, toggleEpisode, audio 
     renderer.render(scene, camera);
   });
 
-  session.addEventListener('end', () => {
+  let ended = false;
+  function cleanup() {
+    if (ended) return;
+    ended = true;
     renderer.setAnimationLoop(null);
     renderer.domElement.remove();
+    exitBtn?.remove();
+    window.removeEventListener('keydown', onKey);
     meshes.forEach((m) => { m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); });
     ptex.dispose(); renderer.dispose();
-  });
-  await renderer.xr.setSession(session);
-  return { scene, meshes, panel, openPanel, pressButton, session };
+  }
+
+  const onKey = (e) => { if (e.key === 'Escape') cleanup(); };
+  let exitBtn = null;
+  if (preview) {
+    const el = renderer.domElement;
+    let drag = null;
+    const toNdc = (e) => mouse.ndc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+    el.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; });
+    el.addEventListener('pointermove', (e) => {
+      mouse.active = true; toNdc(e);
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
+      look.yaw += dx * 0.004; look.pitch = Math.max(-0.8, Math.min(0.8, look.pitch + dy * 0.004)); aimCamera();
+    });
+    el.addEventListener('pointerup', (e) => { if (drag && drag.moved < 6) { toNdc(e); onSelect(mouse); } drag = null; });
+    window.addEventListener('keydown', onKey);
+    exitBtn = document.createElement('button');
+    exitBtn.className = 'btn exit3d'; exitBtn.textContent = 'Leave 3D preview (Esc)';
+    exitBtn.addEventListener('click', cleanup);
+    document.body.appendChild(exitBtn);
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  } else {
+    session.addEventListener('end', cleanup);
+    await renderer.xr.setSession(session);
+  }
+  return { scene, camera, look, aimCamera, meshes, panel, openPanel, pressButton, session, end: cleanup };
 }

@@ -68,8 +68,18 @@ def answer(card: dict, question: str, model: str) -> str:
     return "".join(b.text for b in resp.content if b.type == "text").strip() or "No answer."
 
 
+def offline_answer(card: dict) -> str:
+    """Answer with no AI: repeat what the card says. Always labeled, so nobody takes it for an AI answer."""
+    from urllib.parse import urlparse
+
+    src = ", ".join((urlparse(u).hostname or u).removeprefix("www.") for u in card.get("sources") or []) or "the DailyChat episode page"
+    summary = card.get("summary") or card.get("headline", "")
+    return f"[Offline mode, no AI] The card says: {summary} For more, read {src}."
+
+
 class Handler(SimpleHTTPRequestHandler):
     model = MODEL
+    offline = False
 
     def _json(self, code: int, body: dict):
         raw = json.dumps(body).encode()
@@ -100,6 +110,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(400, {"error": "Send a card and a question."})
         if len(q) > MAX_QUESTION:
             return self._json(400, {"error": f"Keep the question under {MAX_QUESTION} characters."})
+        if self.offline:
+            return self._json(200, {"answer": offline_answer(card), "model": "offline"})
         try:
             return self._json(200, {"answer": answer(card, q, self.model), "model": self.model})
         except ImportError:
@@ -119,6 +131,7 @@ def main(argv=None) -> int:
     ap.add_argument("--host", default="127.0.0.1", help="use 0.0.0.0 to serve on your network (default 127.0.0.1)")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--offline", action="store_true", help="no AI: answers repeat the card, with an [Offline mode] label")
     ap.add_argument("--refresh", action="store_true", help="rebuild data/cards.json from the live feed first")
     a = ap.parse_args(argv)
     if a.refresh:
@@ -126,8 +139,9 @@ def main(argv=None) -> int:
         if rc:
             print("Refresh failed. The page uses the cards.json that is already there.", file=sys.stderr)
     Handler.model = a.model
+    Handler.offline = a.offline
     srv = ThreadingHTTPServer((a.host, a.port), partial(Handler, directory=str(ROOT)))
-    print(f"News Wall on http://{'localhost' if a.host in ('127.0.0.1', '0.0.0.0') else a.host}:{a.port}  (model {a.model})")
+    print(f"News Wall on http://{'localhost' if a.host in ('127.0.0.1', '0.0.0.0') else a.host}:{a.port}  (model {'offline' if a.offline else a.model})")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

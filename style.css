@@ -22,7 +22,7 @@ a { color: var(--ai); }
 
 #stage { position: absolute; inset: 0; z-index: 1; perspective: 900px; perspective-origin: 50% 45%; touch-action: none; cursor: grab; }
 #stage.dragging { cursor: grabbing; }
-#ring { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; }
+#ring { position: absolute; left: 50%; top: calc(50% + 30px); width: 0; height: 0; transform-style: preserve-3d; }
 .card { position: absolute; width: 240px; height: 160px; margin: -80px 0 0 -120px; padding: 14px 16px;
   background: linear-gradient(160deg, var(--card), #111826); border: 1px solid var(--line); border-radius: 14px;
   backface-visibility: hidden; display: flex; flex-direction: column; gap: 6px; text-align: left; color: var(--text);
@@ -53,3 +53,4 @@ a { color: var(--ai); }
 .answer.err { color: var(--chip); }
 .foot { position: fixed; bottom: 0; width: 100%; text-align: center; padding: 10px; font-size: 12px; }
 @media (max-width: 700px) { .card { width: 190px; height: 130px; margin: -65px 0 0 -95px; } .card h3 { font-size: 13px; } }
+.exit3d { position: fixed; top: 16px; right: 16px; z-index: 11; }
