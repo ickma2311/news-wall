@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+<title>DailyChat</title>
+<item>
+  <title>2026-10-12 · Microsoft shows Maia 300, Nvidia opens Vera Rubin racks.</title>
+  <link>https://dailychat.net/2026-10-12</link>
+  <guid isPermaLink="false">dailychat-en-2026-10-12</guid>
+  <pubDate>Mon, 12 Oct 2026 18:00:00 -0700</pubDate>
+  <description>&lt;p&gt;2 stories · 5 min&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Microsoft unveils Maia 300 inference chip&lt;/li&gt;&lt;li&gt;Nvidia contributes Vera Rubin rack designs&lt;/li&gt;&lt;li&gt;0:02 Intro&lt;/li&gt;&lt;li&gt;0:21 Maia 300&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;https://dailychat.net/2026-10-12&lt;/p&gt;</description>
+  <enclosure url="https://media.example/episodes/2026-10-12/v2/podcast.mp3" length="6184273" type="audio/mpeg"/>
+  <itunes:duration>309</itunes:duration>
+</item>
+<item>
+  <title>2026-10-13 · Anthropic on distillation, OpenBMB's MiniCPM-V 4.7.</title>
+  <link>https://dailychat.net/2026-10-13</link>
+  <guid isPermaLink="false">dailychat-en-2026-10-13</guid>
+  <description>&lt;p&gt;2 stories · 4 min&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Anthropic details its distillation defenses&lt;/li&gt;&lt;li&gt;OpenBMB releases MiniCPM-V 4.7&lt;/li&gt;&lt;li&gt;4:12 Outro&lt;/li&gt;&lt;/ul&gt;</description>
+  <enclosure url="https://media.example/episodes/2026-10-13/v2/podcast.mp3" length="5309694" type="audio/mpeg"/>
+  <itunes:duration>4:25</itunes:duration>
+</item>
+</channel>
+</rss>

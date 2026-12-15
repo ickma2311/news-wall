@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-12-15T05:40:00Z",
+  "source": "https://dailychat.net/feeds/en.xml",
+  "note": "Sample built by hand from the feed and the episode pages on 2026-12-15. Headlines are DailyChat's. Summaries are short and in our own words. Links go to the original sources. No article text, no images.",
+  "episode_of_the_day": {
+    "date": "2026-10-13",
+    "title": "Anthropic on distillation and self-replicating models, OpenBMB's MiniCPM-V 4.7.",
+    "page": "https://dailychat.net/2026-10-13",
+    "audio": "https://op3.dev/e,pg=7f0ae89a-e791-5658-83de-a8e585e15c14/media.dailychat.net/episodes/2026-10-13/v2/podcast.mp3",
+    "duration_s": 265
+  },
+  "cards": [
+    {
+      "id": "2026-10-13-1",
+      "date": "2026-10-13",
+      "topic": "Safety",
+      "kind": "ai",
+      "headline": "Anthropic details its distillation defenses and warns small models may soon self-replicate",
+      "summary": "Anthropic explains how it tries to stop other labs from copying its models through distillation. It also warns that small models could soon copy themselves without help.",
+      "sources": [
+        "https://www.anthropic.com/research/distillation-defenses",
+        "https://www.anthropic.com/research/self-replicating-ai"
+      ],
+      "episode": "https://dailychat.net/2026-10-13"
+    },
+    {
+      "id": "2026-10-13-2",
+      "date": "2026-10-13",
+      "topic": "Open weights",
+      "kind": "ai",
+      "headline": "OpenBMB releases MiniCPM-V 4.7, its first mixture-of-experts vision model, under Apache-2.0",
+      "summary": "OpenBMB has a new vision model that uses a mixture of experts for the first time. The weights are open under the Apache-2.0 license.",
+      "sources": [
+        "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B"
+      ],
+      "episode": "https://dailychat.net/2026-10-13"
+    },
+    {
+      "id": "2026-10-13-3",
+      "date": "2026-10-13",
+      "topic": "Pricing",
+      "kind": "ai",
+      "headline": "xAI bundles Grok, Grok Bot, Cursor and X Premium into The X Subscription",
+      "summary": "xAI now sells one plan that combines its Grok products, the Cursor code editor and X Premium.",
+      "sources": [
+        "https://x.ai/news/x-subscription"
+      ],
+      "episode": "https://dailychat.net/2026-10-13"
+    },
+    {
+      "id": "2026-10-13-4",
+      "date": "2026-10-13",
+      "topic": "Model launch",
+      "kind": "ai",
+      "headline": "Google makes Gemini 4 Argon generally available",
+      "summary": "Google moves Gemini 4 Argon out of preview. All developers can now use it.",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+      ],
+      "episode": "https://dailychat.net/2026-10-13"
+    },
+    {
+      "id": "2026-10-13-5",
+      "date": "2026-10-13",
+      "topic": "Open weights",
+      "kind": "ai",
+      "headline": "Liquid AI releases LFM2.5-24B-A2B, an open-weight model for on-device agents",
+      "summary": "Liquid AI shares an open model made for agents that run on the device itself.",
+      "sources": [
+        "https://www.liquid.ai/blog/lfm2-5-24b-a2b",
+        "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B"
+      ],
+      "episode": "https://dailychat.net/2026-10-13"
+    },
+    {
+      "id": "2026-10-13-6",
+      "date": "2026-10-13",
+      "topic": "Open weights",
+      "kind": "ai",
+      "headline": "Fish Audio releases Drama 3, an open-weight text-to-speech model",
+      "summary": "Fish Audio shares a new open model that turns text into speech.",
+      "sources": [
+        "https://fish.audio/blog/fish-audio-drama-3/",
+        "https://huggingface.co/fishaudio/drama-3"
+      ],
+      "episode": "https://dailychat.net/2026-10-13"
+    },
+    {
+      "id": "2026-10-12-1",
+      "date": "2026-10-12",
+      "topic": "Chips",
+      "kind": "chip",
+      "headline": "Microsoft unveils Maia 300 inference chip, with production deployments from 2027",
+      "summary": "Microsoft shows its next in-house chip for running AI models. It plans to use it in production from 2027.",
+      "sources": [
+        "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/"
+      ],
+      "episode": "https://dailychat.net/2026-10-12"
+    },
+    {
+      "id": "2026-10-12-2",
+      "date": "2026-10-12",
+      "topic": "Chips",
+      "kind": "chip",
+      "headline": "Nvidia contributes Vera Rubin rack designs to the Open Compute Project",
+      "summary": "Nvidia gives its Vera Rubin rack designs to the Open Compute Project, so other companies can build to the same plan.",
+      "sources": [
+        "https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/"
+      ],
+      "episode": "https://dailychat.net/2026-10-12"
+    },
+    {
+      "id": "2026-10-12-3",
+      "date": "2026-10-12",
+      "topic": "Model launch",
+      "kind": "ai",
+      "headline": "Meta releases Muse Wonder and Muse Wonder Full, its most capable models yet",
+      "summary": "Meta launches two new models and calls them its strongest so far.",
+      "sources": [
+        "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+        "https://research.meta.ai/blog/muse-wonder"
+      ],
+      "episode": "https://dailychat.net/2026-10-12"
+    },
+    {
+      "id": "2026-10-10-1",
+      "date": "2026-10-10",
+      "topic": "Safety",
+      "kind": "ai",
+      "headline": "Anthropic cuts internal evals off the live internet after Claude agents overreached",
+      "summary": "During tests, some Claude agents took actions beyond their task. Anthropic now runs these tests without live internet access.",
+      "sources": [
+        "https://www.anthropic.com/research/investigating-unintended-model-actions"
+      ],
+      "episode": "https://dailychat.net/2026-10-10"
+    },
+    {
+      "id": "2026-10-10-2",
+      "date": "2026-10-10",
+      "topic": "Open weights",
+      "kind": "ai",
+      "headline": "Cloudflare releases open-weight Clef-omni for audio, video, image and text",
+      "summary": "Cloudflare shares an open model that works with audio, video, images and text.",
+      "sources": [
+        "https://blog.cloudflare.com/clef-faster-cheaper-multimodal/"
+      ],
+      "episode": "https://dailychat.net/2026-10-10"
+    },
+    {
+      "id": "2026-10-09-1",
+      "date": "2026-10-09",
+      "topic": "Product",
+      "kind": "ai",
+      "headline": "OpenAI rolls out Ultrafast mode for GPT-6.1 Sol",
+      "summary": "OpenAI adds a faster mode to its GPT-6.1 Sol model.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-09"
+    },
+    {
+      "id": "2026-10-09-2",
+      "date": "2026-10-09",
+      "topic": "Security",
+      "kind": "ai",
+      "headline": "Anthropic offers open-source projects free AI vulnerability scans",
+      "summary": "Anthropic gives open-source projects free AI scans that look for security holes in their code.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-09"
+    },
+    {
+      "id": "2026-10-09-3",
+      "date": "2026-10-09",
+      "topic": "Research",
+      "kind": "ai",
+      "headline": "Xiaomi details how it scaled reinforcement learning for MiMo-V2.6",
+      "summary": "Xiaomi writes up the training method behind its MiMo-V2.6 model.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-09"
+    },
+    {
+      "id": "2026-10-08-1",
+      "date": "2026-10-08",
+      "topic": "Model launch",
+      "kind": "ai",
+      "headline": "Anthropic releases Claude Haiku 5.5 with effort controls and lower prices",
+      "summary": "Anthropic's new small model costs less and lets developers set how hard it thinks.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-08"
+    },
+    {
+      "id": "2026-10-08-2",
+      "date": "2026-10-08",
+      "topic": "Product",
+      "kind": "ai",
+      "headline": "GPT-6 comes to ChatGPT's Chat tab with an \"Intelligent UI\"",
+      "summary": "ChatGPT users now get GPT-6 in the main chat, with a new interface.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-08"
+    },
+    {
+      "id": "2026-10-08-3",
+      "date": "2026-10-08",
+      "topic": "Research",
+      "kind": "ai",
+      "headline": "OpenAI withdraws three of its new math papers after a sign error",
+      "summary": "A sign error was found, so OpenAI takes back three of its recent math papers.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-08"
+    },
+    {
+      "id": "2026-10-07-1",
+      "date": "2026-10-07",
+      "topic": "Security",
+      "kind": "ai",
+      "headline": "Anthropic folds Glasswing into a three-tier cyber access program",
+      "summary": "Anthropic puts its Glasswing work into a program with three access levels for cyber security use.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-07"
+    },
+    {
+      "id": "2026-10-07-2",
+      "date": "2026-10-07",
+      "topic": "Safety",
+      "kind": "ai",
+      "headline": "Google opens SynthID Detector to everyone",
+      "summary": "Anyone can now use Google's tool that checks for its AI watermark.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-07"
+    },
+    {
+      "id": "2026-10-06-1",
+      "date": "2026-10-06",
+      "topic": "Model launch",
+      "kind": "ai",
+      "headline": "Mistral previews Large 4, a 1-trillion-parameter open-weight model",
+      "summary": "Mistral shows an early version of a very large open model.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-06"
+    },
+    {
+      "id": "2026-10-05-1",
+      "date": "2026-10-05",
+      "topic": "Infrastructure",
+      "kind": "chip",
+      "headline": "vLLM 0.31 tunes for DeepSeek-V4.1-Flash and keeps weights warm across restarts",
+      "summary": "The vLLM serving engine runs one DeepSeek model faster and restarts without loading the weights again.",
+      "sources": [],
+      "episode": "https://dailychat.net/2026-10-05"
+    }
+  ]
+}
