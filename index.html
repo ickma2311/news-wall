@@ -22,7 +22,7 @@
     </div>
     <div class="actions">
       <button id="play" class="btn" disabled>▶ Play today's episode</button>
-      <button id="preview3d" class="btn">3D preview</button>
+      <button id="preview3d" class="btn">3D view</button>
       <button id="xr" class="btn primary" hidden>Enter immersive</button>
     </div>
   </header>
@@ -50,6 +50,11 @@
     </section>
   </aside>
 
+  <div id="hud3d">
+    <div class="hud-title"><strong>News Wall</strong><span class="muted"> · all of today's AI and chip news around you</span></div>
+    <div class="hud-actions"><button id="to2d" class="btn">2D list</button></div>
+    <p class="hud-hint">Drag to look around · click a card to dive in · Esc to go back</p>
+  </div>
   <audio id="audio" preload="none"></audio>
   <footer class="foot muted">
     Headlines and links from the public <a href="https://dailychat.net/" target="_blank" rel="noopener">DailyChat</a> feed.

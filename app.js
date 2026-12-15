@@ -211,14 +211,20 @@ function bindAudio(ep) {
 
 // ---------- immersive ----------
 async function enter3D(session, mode) {
+  if (state.xr) state.xr.end();
   const { startXR } = await import('./xr.js');
-  state.xr = await startXR({ session, mode, cards: visibleCards(), ask, toggleEpisode, audio: $('#audio') });
+  document.body.classList.add('in3d');
+  state.xr = await startXR({
+    session, mode, cards: state.cards, episode: state.data.episode_of_the_day, ask, toggleEpisode, audio: $('#audio'),
+    onExit: () => { state.xr = null; document.body.classList.remove('in3d'); },
+  });
   return state.xr;
 }
 
 async function bindXR() {
   // Desktop and flat browsers: the same 3D scene in the window, with the mouse as the pointer.
-  $('#preview3d').addEventListener('click', () => enter3D(null, 'preview').catch((e) => alert(`3D preview did not start: ${e.message}`)));
+  $('#preview3d').addEventListener('click', () => enter3D(null, 'preview').catch((e) => alert(`3D view did not start: ${e.message}`)));
+  $('#to2d').addEventListener('click', () => state.xr?.end());
   if (!navigator.xr) return;
   const modes = [];
   for (const m of ['immersive-ar', 'immersive-vr']) {
@@ -264,8 +270,11 @@ async function main() {
   bindAudio(ep);
   bindXR();
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash) openCard(hash);
-  window.newsWall = { state, openCard, closeCard, spin, enter3D }; // for tests and the console
+  window.newsWall = { state, openCard, closeCard, spin, enter3D };
+  // The app is 3D: open the 3D wall by default. ?view=2d opens the flat list instead.
+  if (params.get('view') !== '2d') {
+    try { await enter3D(null, 'preview'); } catch (e) { $('#dayline').textContent += ` · 3D view failed: ${e.message}`; }
+  } else if (hash) openCard(hash); // for tests and the console
 }
 
 if (typeof document !== 'undefined' && document.querySelector('#ring')) main();

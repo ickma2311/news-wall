@@ -14,18 +14,16 @@
         <activity
             android:name=".platform.LaunchActivity"
             android:exported="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|density|uiMode|keyboardHidden|navigation|keyboard"
             android:theme="@style/Theme.SpatialApp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Main window: a wide planar WindowContainer for the card wall. -->
-            <meta-data android:name="pico.spatial.windowcontainer.id" android:value="Default" />
-            <meta-data android:name="pico.spatial.windowcontainer.style" android:value="1" />
-            <meta-data android:name="pico.spatial.windowcontainer.defaultsize" android:value="1600x900" />
-            <meta-data android:name="pico.spatial.windowcontainer.resizetype" android:value="1" />
-            <meta-data android:name="pico.spatial.windowcontainer.worldscaletype" android:value="1" />
-            <meta-data android:name="pico.spatial.windowcontainer.materialbackground" android:value="1" />
+            <!-- The app opens in a Stage (a 3D space), not in a flat window.
+                 Style 1 = Mixed: the news panels float in the user's real room. -->
+            <meta-data android:name="pico.spatial.stage.id" android:value="news_wall" />
+            <meta-data android:name="pico.spatial.stage.style" android:value="1" />
         </activity>
     </application>
 </manifest>

@@ -53,4 +53,11 @@ a { color: var(--ai); }
 .answer.err { color: var(--chip); }
 .foot { position: fixed; bottom: 0; width: 100%; text-align: center; padding: 10px; font-size: 12px; }
 @media (max-width: 700px) { .card { width: 190px; height: 130px; margin: -65px 0 0 -95px; } .card h3 { font-size: 13px; } }
-.exit3d { position: fixed; top: 16px; right: 16px; z-index: 11; }
+#hud3d { display: none; }
+body.in3d #hud3d { display: block; }
+body.in3d .bar { z-index: 12; background: none; right: 120px; left: auto; pointer-events: none; }
+body.in3d .bar .brand, body.in3d .bar .filters, body.in3d #play, body.in3d #preview3d { display: none; }
+body.in3d #xr { pointer-events: auto; }
+.hud-title { position: fixed; top: 16px; left: 20px; z-index: 11; font-size: 18px; pointer-events: none; }
+.hud-actions { position: fixed; top: 16px; right: 20px; z-index: 11; }
+.hud-hint { position: fixed; bottom: 14px; width: 100%; text-align: center; z-index: 11; margin: 0; color: var(--muted); font-size: 14px; pointer-events: none; }

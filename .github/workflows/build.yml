@@ -57,19 +57,19 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
       - name: Resolve SDK
-        run: chmod +x gradlew && ./gradlew --no-daemon :app:compileDebugKotlin -q
+        run: chmod +x gradlew && (./gradlew --no-daemon :app:compileDebugKotlin -q || true)
       - name: Dump API
         run: |
           mkdir -p /tmp/sdk && cd /tmp/sdk
           for aar in $(find ~/.gradle/caches/modules-2 -path '*com.pico.spatial*' -name '*.aar'); do
-            n=$(basename $aar .aar); unzip -q -o -p "$aar" classes.jar > "$n.jar" || true
+            n=$(echo $aar | sed "s|.*modules-2/files-2.1/||; s|/|_|g; s|\.aar$||"); unzip -q -o -p "$aar" classes.jar > "$n.jar" || true
           done
           ls -la
           echo "=== CLASS LIST ==="
           for j in *.jar; do jar tf "$j" | grep '\.class$' | grep -v '\$' | sed "s|^|$j: |"; done | grep -E "ecs/|dsl/|content/|containers/|resource/|math/|geometry/|layout/|gesture/|graphics/" | head -1500
           echo "=== JAVAP ==="
           for j in *.jar; do
-            for c in $(jar tf "$j" | grep '\.class$' | grep -v '\$' | grep -E "ui/foundation/dsl/|ui/foundation/content/|core/ecs/[A-Za-z]+\.class|core/ecs/resource/(MeshResource|TextureResource|Material|UnlitMaterial|PhysicallyBasedMaterial|SimpleMaterial)|ui/platform/containers/Stage|core/math/(Vector3|Quaternion|EulerAngles)\.class" | sed 's/\.class$//; s|/|.|g'); do
+            for c in $(jar tf "$j" | grep '\.class$' | grep -v '\$' | grep -E "ui/foundation/content/(SpatialView|Attachment)|ui/foundation/dsl/(DefaultStage|SpatialAppScope)|ui/platform/(PhysicalLengthConverter|LengthUnit)|core/container/SpatialViewContent|core/ecs/EntityKt" | sed 's/\.class$//; s|/|.|g'); do
               javap -public -cp "$j" "$c" 2>/dev/null
             done
           done | grep -v "^Compiled from" | head -4000
